@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#e4e9e7" />
     <link rel="icon" href="data:," />
     <title>Casa · Maqueta 3D</title>
-    <script type="module" crossorigin src="/house-tour/assets/index-nPTURdW5.js"></script>
-    <link rel="stylesheet" crossorigin href="/house-tour/assets/index-CXYByPO9.css">
+    <script type="module" crossorigin src="/house-tour/assets/index-B4cRCfPq.js"></script>
+    <link rel="stylesheet" crossorigin href="/house-tour/assets/index-lpyWykoD.css">
   </head>
   <body>
     <canvas
@@ -67,16 +67,21 @@
           ><button id="skip">Llegar ahora</button>
         </div>
         <div id="instructions">
-          Arrastra para mirar · W/S para avanzar o volver · A/D para desviarte
+          Arrastra para mirar · W/S para avanzar o volver · A/D para desviarte · 1–9 o Shift + 1–9
+          para ir directo
         </div>
       </div>
       <div id="announcement" class="sr" aria-live="polite" aria-atomic="true"></div>
     </section>
-    <dialog id="map" aria-labelledby="map-title">
+    <dialog id="map" aria-labelledby="map-title" aria-describedby="map-hint">
       <div class="heading">
         <h2 id="map-title">Ir a un espacio</h2>
         <button data-close aria-label="Cerrar destinos">×</button>
       </div>
+      <p id="map-hint">
+        Elige un destino o pulsa un número del 1 al 9. Para los marcados con ⇧, mantén pulsada Mayús
+        (Shift).
+      </p>
       <div id="destinations"></div>
     </dialog>
     <dialog id="guide" aria-labelledby="guide-title">
@@ -93,9 +98,12 @@
         las puertas o usa sus botones. Al cruzar se abren solas.
       </p>
       <p>
-        El nombre del lugar abre el listado de destinos. En Maqueta puedes orbitar libremente y
-        consultar la planta y las capas.
+        Pulsa <strong>1</strong> para ir a la entrada y <strong>9</strong> para ir al patio
+        posterior. Las teclas 2 a 8 llevan a las paradas intermedias. Con
+        <strong>Mayús (Shift) + 1–9</strong>
+        tienes otros nueve destinos. Pulsa el nombre del lugar para consultar los atajos.
       </p>
+      <p>En Maqueta puedes orbitar libremente y consultar la planta y las capas.</p>
       <label><input type="checkbox" id="reduce" /> Cambiar de lugar sin animación</label>
       <label><input type="checkbox" id="evening" /> Atardecer</label>
       <label id="suite-control"
