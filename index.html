@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#e4e9e7" />
+    <link rel="icon" href="data:," />
+    <title>Casa · Maqueta 3D</title>
+    <script type="module" crossorigin src="/house-tour/assets/index-DA8d7q7J.js"></script>
+    <link rel="stylesheet" crossorigin href="/house-tour/assets/index-CXYByPO9.css">
+  </head>
+  <body>
+    <canvas
+      tabindex="0"
+      aria-label="Vista de la casa. Arrastra o usa las flechas para mirar."
+      aria-describedby="instructions"
+    ></canvas>
+    <header>
+      <button id="places" class="panel" aria-label="Elegir destino" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24">
+          <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+          <circle cx="12" cy="10" r="2.6" />
+        </svg>
+        <span><small>Recorrido</small><strong id="location">Fachada</strong></span>
+        <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+      </button>
+      <div class="modes panel" role="group" aria-label="Estado de la casa">
+        <button data-mode="actual">Actual</button>
+        <button data-mode="moderno">Moderno</button>
+      </div>
+      <div class="panel tools">
+        <button id="switch" title="Cambiar de vista">
+          <svg viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10" /></svg
+          ><span>Maqueta</span>
+        </button>
+        <button id="help" aria-label="Ayuda y ajustes" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+    <section id="guided" aria-label="Recorrido guiado">
+      <div class="panel lens" role="group" aria-label="Campo visual">
+        <button id="zoom-in" aria-label="Acercar">+</button>
+        <button
+          id="center"
+          aria-label="Centrar la mirada y restablecer el zoom"
+          title="Centrar (R)"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </button>
+        <button id="zoom-out" aria-label="Alejar">−</button>
+      </div>
+      <button id="render" class="panel" aria-haspopup="dialog">
+        <img id="thumb" alt="" hidden /><span>Ver render</span>
+      </button>
+      <div class="dock">
+        <div id="actions" role="group" aria-label="Interactuar"></div>
+        <div id="directions" class="panel" role="group" aria-label="Destinos cercanos">
+          <button data-step="a" aria-keyshortcuts="A"><kbd>A</kbd><b>←</b><span></span></button>
+          <button data-step="s" aria-keyshortcuts="S"><kbd>S</kbd><b>↓</b><span></span></button>
+          <button data-step="w" aria-keyshortcuts="W"><kbd>W</kbd><b>↑</b><span></span></button>
+          <button data-step="d" aria-keyshortcuts="D"><kbd>D</kbd><b>→</b><span></span></button>
+        </div>
+        <div id="travel" class="panel" hidden>
+          <span></span><progress max="1" value="0"></progress
+          ><button id="skip">Llegar ahora</button>
+        </div>
+        <div id="instructions">
+          Arrastra para mirar · W/S para avanzar o volver · A/D para desviarte
+        </div>
+      </div>
+      <div id="announcement" class="sr" aria-live="polite" aria-atomic="true"></div>
+    </section>
+    <dialog id="map" aria-labelledby="map-title">
+      <div class="heading">
+        <h2 id="map-title">Ir a un espacio</h2>
+        <button data-close aria-label="Cerrar destinos">×</button>
+      </div>
+      <div id="destinations"></div>
+    </dialog>
+    <dialog id="guide" aria-labelledby="guide-title">
+      <div class="heading">
+        <h2 id="guide-title">Cómo recorrer la casa</h2>
+        <button data-close aria-label="Cerrar ayuda">×</button>
+      </div>
+      <p>
+        Arrastra o usa las flechas para mirar. Pellizca, usa la rueda o pulsa + y − para cambiar el
+        zoom. Pulsa R para centrar la vista.
+      </p>
+      <p>
+        Usa W y S para avanzar y volver. A y D toman los desvíos indicados respecto a la ruta. Toca
+        las puertas o usa sus botones. Al cruzar se abren solas.
+      </p>
+      <p>
+        El nombre del lugar abre el listado de destinos. En Maqueta puedes orbitar libremente y
+        consultar la planta y las capas.
+      </p>
+      <label><input type="checkbox" id="reduce" /> Cambiar de lugar sin animación</label>
+      <label><input type="checkbox" id="evening" /> Atardecer</label>
+      <label id="suite-control"
+        ><input type="checkbox" id="annex" checked /> Mostrar baño privado</label
+      >
+      <p id="disclaimer">
+        El anexo sustituye la salida lateral del porche. Desactívalo para recuperar el paso. Rampa,
+        patio, paisaje y apoyos son ilustrativos.
+      </p>
+    </dialog>
+    <dialog id="gallery" aria-labelledby="picture-title">
+      <div class="heading">
+        <h2 id="picture-title">Renders de diseño</h2>
+        <button data-close aria-label="Cerrar galería">×</button>
+      </div>
+      <p id="missing" hidden></p>
+      <img id="picture" alt="" />
+      <div class="gallery-pager">
+        <button id="earlier" aria-label="Imagen anterior">←</button>
+        <span id="caption" aria-live="polite"></span>
+        <button id="later" aria-label="Imagen siguiente">→</button>
+      </div>
+      <select id="picture-list" aria-label="Elegir imagen"></select>
+    </dialog>
+    <nav aria-label="Navegación de la maqueta">
+      <button id="home" title="Vista general (Inicio)" aria-label="Vista general">
+        <svg viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10" /></svg>
+      </button>
+      <button id="plan" title="Planta sin cubiertas" aria-label="Planta sin cubiertas">
+        <svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 13h6m3 0h9M13 3v5m0 3v2M8 13v8" /></svg>
+      </button>
+      <i></i>
+      <button id="prev" aria-label="Cámara anterior" title="Cámara anterior (←)">‹</button>
+      <div id="views"></div>
+      <button id="next" aria-label="Cámara siguiente" title="Cámara siguiente (→)">›</button>
+      <i></i>
+      <button id="reset" title="Restablecer encuadre (R)" aria-label="Restablecer encuadre">
+        <svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" /></svg>
+      </button>
+    </nav>
+    <footer>Arrastra para girar · Rueda para acercar · Botón derecho para desplazar</footer>
+  </body>
+</html>
